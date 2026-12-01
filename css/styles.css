@@ -890,20 +890,20 @@ dialog.cinema-modal::backdrop {
   .capabilities-section,
   .faq-section,
   .clients-section {
-    padding-block: 3rem;
+    padding-block: 2.25rem;
   }
 
   .section-bar {
     flex-direction: column;
     align-items: stretch;
-    gap: 1rem;
-    margin-bottom: 1.75rem;
+    gap: 0.85rem;
+    margin-bottom: 1.35rem;
   }
 
   .filter-links {
     flex-wrap: nowrap;
     overflow-x: auto;
-    gap: 1.25rem;
+    gap: 1.15rem;
     padding-bottom: 0.35rem;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -915,27 +915,28 @@ dialog.cinema-modal::backdrop {
 
   .filter-link {
     white-space: nowrap;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
   }
 
   .work-grid {
-    gap: 1.75rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 0.75rem;
   }
 
   .work-caption {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.75rem;
-    margin-top: 0.65rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    margin-top: 0.45rem;
   }
 
   .work-title {
-    font-size: 0.96rem;
+    font-size: 0.84rem;
+    line-height: 1.25;
   }
 
   .work-client {
-    font-size: 0.68rem;
+    font-size: 0.62rem;
   }
 
   .cap-list {

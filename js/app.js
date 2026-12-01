@@ -154,9 +154,13 @@ function initDialogs() {
       ].join('\n');
       if (typeof window.clarity === 'function') window.clarity('event', 'brief_submit');
       if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { page_path: location.pathname });
-      window.open(`https://wa.me/919429225222?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      const waUrl = `https://wa.me/919429225222?text=${encodeURIComponent(text)}`;
       briefModal.close();
       briefForm.reset();
+      const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.assign(waUrl);
+      }
     });
   }
 }
