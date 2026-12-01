@@ -1051,7 +1051,24 @@ dialog.brief-modal::backdrop {
   color: var(--ink);
   border: 1px solid var(--line-strong);
   font: inherit;
-  font-size: 0.94rem;
+  font-size: 1rem;
+  border-radius: 0;
+}
+
+@media (max-width: 760px) {
+  dialog.brief-modal {
+    position: fixed;
+    inset: auto 0 0 0;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 14px 14px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
 }
 
 .brief-field textarea {

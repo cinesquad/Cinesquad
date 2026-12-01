@@ -127,7 +127,21 @@ function initDialogs() {
   const drawer = document.getElementById('mobileDrawer');
   if (menuBtn && drawer) {
     menuBtn.addEventListener('click', () => drawer.showModal());
-    drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => drawer.close()));
+    drawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href') || '';
+        drawer.close();
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            requestAnimationFrame(() => {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          }
+        }
+      });
+    });
   }
 
   const briefModal = document.getElementById('briefModal');
@@ -226,6 +240,52 @@ function initLinkPrefetch() {
   });
 }
 
+async function initSmoothScroll() {
+  if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+  try {
+    const { default: Lenis } = await import('https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm');
+    const lenis = new Lenis({
+      lerp: 0.12,
+      smoothWheel: true,
+      wheelMultiplier: 1
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    const modal = document.getElementById('cinemaModal');
+    const drawer = document.getElementById('mobileDrawer');
+    const brief = document.getElementById('briefModal');
+    const syncDialogScroll = () => {
+      if (modal?.open || drawer?.open || brief?.open) lenis.stop();
+      else lenis.start();
+    };
+    document.addEventListener('click', () => setTimeout(syncDialogScroll, 0));
+    modal?.addEventListener('close', syncDialogScroll);
+    drawer?.addEventListener('close', syncDialogScroll);
+    brief?.addEventListener('close', syncDialogScroll);
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const id = anchor.getAttribute('href');
+        if (!id || id === '#') return;
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          drawer?.close();
+          requestAnimationFrame(() => lenis.scrollTo(target, { offset: -64 }));
+        }
+      });
+    });
+  } catch {
+    // Graceful fallback to native scroll
+  }
+}
+
 function initAnalyticsEvents() {
   const track = (name, params = {}) => {
     if (typeof window.clarity === 'function') {
@@ -267,5 +327,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initDialogs();
   initScrollFallbacks();
   initLinkPrefetch();
+  initSmoothScroll();
   initAnalyticsEvents();
 });
