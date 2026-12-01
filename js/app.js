@@ -244,11 +244,13 @@ async function initSmoothScroll() {
   if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
 
   try {
-    const { default: Lenis } = await import('https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm');
+    const { default: Lenis } = await import('https://cdn.jsdelivr.net/npm/lenis@1.1.13/+esm');
     const lenis = new Lenis({
-      lerp: 0.12,
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 1
+      touchMultiplier: 1.5,
+      infinite: false
     });
 
     function raf(time) {
