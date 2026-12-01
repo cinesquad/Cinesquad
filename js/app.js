@@ -5,34 +5,25 @@ function initThemeToggle() {
   const meta = document.querySelector('meta[name="color-scheme"]');
   if (!btn || !meta) return;
 
-  const sysDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-  const currentRendered = () => {
-    if (meta.content === 'dark') return 'dark';
-    if (meta.content === 'light') return 'light';
-    return sysDark() ? 'dark' : 'light';
-  };
+  const currentRendered = () => (meta.content === 'dark' ? 'dark' : 'light');
 
   btn.addEventListener('click', () => {
     const target = currentRendered() === 'dark' ? 'light' : 'dark';
-    const system = sysDark() ? 'dark' : 'light';
-
+    meta.content = target;
     try {
-      if (target === system) {
+      if (target === 'light') {
         localStorage.removeItem('color-scheme');
-        meta.content = 'light dark';
       } else {
         localStorage.setItem('color-scheme', target);
-        meta.content = target;
       }
     } catch {
-      meta.content = target;
+      // Ignore storage errors
     }
   });
 
   window.addEventListener('storage', (e) => {
     if (e.key === 'color-scheme') {
-      meta.content = e.newValue ?? 'light dark';
+      meta.content = e.newValue ?? 'light';
     }
   });
 }
