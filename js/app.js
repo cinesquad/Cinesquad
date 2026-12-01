@@ -226,55 +226,6 @@ function initLinkPrefetch() {
   });
 }
 
-async function initInertiaScroll() {
-  if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-
-  try {
-    const { default: Lenis } = await import('https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm');
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.5
-    });
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-
-    // Pause inertia while native modal dialogs are open
-    const modal = document.getElementById('cinemaModal');
-    const drawer = document.getElementById('mobileDrawer');
-    const brief = document.getElementById('briefModal');
-    const syncDialogScroll = () => {
-      if (modal?.open || drawer?.open || brief?.open) lenis.stop();
-      else lenis.start();
-    };
-    document.addEventListener('click', () => setTimeout(syncDialogScroll, 0));
-    modal?.addEventListener('close', syncDialogScroll);
-    drawer?.addEventListener('close', syncDialogScroll);
-    brief?.addEventListener('close', syncDialogScroll);
-
-    // Smooth anchor jumps via Lenis
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener('click', (e) => {
-        const id = anchor.getAttribute('href');
-        if (!id || id === '#') return;
-        const target = document.querySelector(id);
-        if (target) {
-          e.preventDefault();
-          lenis.scrollTo(target, { offset: -68 });
-        }
-      });
-    });
-  } catch {
-    // Graceful fallback to native browser scroll if offline
-  }
-}
-
 function initAnalyticsEvents() {
   const track = (name, params = {}) => {
     if (typeof window.clarity === 'function') {
@@ -316,6 +267,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initDialogs();
   initScrollFallbacks();
   initLinkPrefetch();
-  initInertiaScroll();
   initAnalyticsEvents();
 });
