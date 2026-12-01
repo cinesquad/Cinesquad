@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cinesquad.in/sitemap.xml
+Sitemap: https://cinesquad.in/video-sitemap.xml

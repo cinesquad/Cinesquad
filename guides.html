@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+
+  <title>B2B Production Guides for Agencies &amp; Brands | Cinesquad.in</title>
+  <meta name="description" content="Practical production guides for non-video agencies and brands: white-label TVC execution, Gujarat GIDC industrial shoot checklists, bulk product photography, and architectural site surveys.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://cinesquad.in/guides.html">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">CINESQUAD.IN</a>
+
+      <div class="header-right">
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html#work">Work</a>
+          <a href="agencies.html">Agencies</a>
+          <a href="case-studies.html">Case Studies</a>
+          <a href="guides.html" aria-current="page" style="color: var(--ink);">Guides</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <button id="themeToggle" type="button" class="theme-toggle" aria-label="Toggle color theme">
+          <span class="theme-opt-light"><span aria-hidden="true">&#9790;</span> Night<span class="visually-hidden">Switch to dark theme</span></span>
+          <span class="theme-opt-dark"><span aria-hidden="true">&#9728;</span> Day<span class="visually-hidden">Switch to light theme</span></span>
+        </button>
+
+        <button id="menuToggle" type="button" class="menu-btn" aria-label="Open menu">Menu</button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <dialog id="mobileDrawer" class="nav-drawer" closedby="any" aria-label="Navigation menu">
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="brand">CINESQUAD.IN</span>
+        <form method="dialog"><button type="submit" class="modal-close">Close</button></form>
+      </div>
+      <nav class="drawer-nav">
+        <a href="index.html#work">Work</a>
+        <a href="agencies.html">Agencies</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="guides.html">Guides</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div style="font-size: 0.85rem; color: var(--ink-muted);">
+      <p><a href="tel:+919429225222">+91 9429 225 222</a></p>
+      <p><a href="mailto:contact@cinesquad.in">contact@cinesquad.in</a></p>
+    </div>
+  </dialog>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="hero-kicker">Agency Playbooks &middot; Gujarat &amp; Pan-India</p>
+        <h1 class="hero-title">
+          PRODUCTION<br>
+          <span class="dim">GUIDES.</span>
+        </h1>
+      </div>
+    </section>
+
+    <section class="faq-section" style="padding-top: 0; border-top: none;">
+      <div class="container">
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>01 &mdash; How Non-Video Agencies Execute Client Video Campaigns Without an In-House Crew</summary>
+            <div class="guide-body">
+              <p>Branding, digital, and PR agencies often turn down high-margin TVC or brand film briefs because managing cameras, lighting, sound, and post-production requires dedicated technical infrastructure.</p>
+              <p>With a white-label production partner like Cinesquad.in, your account team shares the campaign objective and budget ceiling. Within 24 hours, you receive a complete technical breakdown, crew schedule, and B2B estimate &mdash; allowing you to pitch confidently while we execute the entire shoot.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>02 &mdash; GIDC Industrial Plant Shoot Checklist (Sanand, Vatva, Changodar &amp; Hazira)</summary>
+            <div class="guide-body">
+              <p>Filming inside active manufacturing plants requires strict PPE compliance, zero disruption to shift output, and high-CRI portable lighting to cut through industrial ambient light.</p>
+              <p>Before shoot day, Cinesquad.in conducts a site recce with your plant head, locks safety protocols (helmets, steel-toe boots, spark-safe zones where needed), and schedules machinery bays so every department is captured cleanly in minimal plant downtime.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>03 &mdash; Bulk Product &amp; Studio Photography: Shooting High-SKU Catalogs on Tight Deadlines</summary>
+            <div class="guide-body">
+              <p>When D2C brands or agencies need 50 to 200+ SKUs shot for e-commerce, marketplaces, and social ads, ad-hoc shoots break consistency and blow budgets.</p>
+              <p>We lock standardized lighting templates, tethered live-approval monitors, and parallel prep-and-shoot stations so every SKU ships with uniform framing, true-to-life color, and batch retouching.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>04 &mdash; Real Estate Site Progress, Time-Lapse &amp; Architectural Survey Guide</summary>
+            <div class="guide-body">
+              <p>Developers and architectural firms need reliable visual documentation from excavation to handover &mdash; not just a one-off launch video.</p>
+              <p>Cinesquad.in combines scheduled monthly aerial &amp; ground site progress updates, multi-month time-lapse rigs, architectural site surveys, and finished interior walkthroughs under one consistent production calendar.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <p class="section-label" style="margin-bottom: 1.25rem;">B2B Production Desk</p>
+        <h2 class="contact-headline">LET&rsquo;S<br>PRODUCE.</h2>
+        <div class="contact-links">
+          <a href="https://wa.me/919429225222?text=Hi%20Cinesquad.in%2C%20we%20have%20a%20B2B%20production%20brief." target="_blank" rel="noopener noreferrer" class="contact-link">WhatsApp Brief &rarr;</a>
+          <a href="mailto:contact@cinesquad.in" class="contact-link">contact@cinesquad.in</a>
+          <a href="tel:+919429225222" class="contact-link">+91 9429 225 222</a>
+        </div>
+        <footer class="footer-meta">
+          <span>&copy; 2027 Cinesquad.in</span>
+          <span>Ahmedabad &middot; Gujarat &middot; Pan-India</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
