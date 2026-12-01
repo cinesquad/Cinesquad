@@ -239,6 +239,35 @@ async function initInertiaScroll() {
   }
 }
 
+function initAnalyticsEvents() {
+  const track = (name, params = {}) => {
+    if (typeof window.clarity === 'function') {
+      window.clarity('event', name);
+    }
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', name, { ...params, page_path: location.pathname });
+    }
+  };
+
+  document.addEventListener('click', (e) => {
+    const videoTrigger = e.target.closest?.('[data-youtube-id]');
+    if (videoTrigger) {
+      track('video_play', { video_title: videoTrigger.dataset.title || '' });
+      return;
+    }
+    const link = e.target.closest?.('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (href.includes('wa.me') || href.includes('whatsapp.com')) {
+      track('whatsapp_click', { link_url: href });
+    } else if (href.startsWith('tel:')) {
+      track('phone_click', { phone_number: href.replace('tel:', '') });
+    } else if (href.startsWith('mailto:')) {
+      track('email_click', { email: href.replace('mailto:', '') });
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.getRegistrations().then((regs) => {
@@ -252,4 +281,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollFallbacks();
   initLinkPrefetch();
   initInertiaScroll();
+  initAnalyticsEvents();
 });
