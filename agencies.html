@@ -100,7 +100,7 @@
             <strong>You don&rsquo;t know Lights, Camera, Action? We handle it.</strong>
             Built for branding, digital, PR, and creative agencies in Ahmedabad, Gujarat, and Pan-India who want to deliver TVCs, industrial films, and bulk shoots without building an in-house film crew.
           </p>
-          <a href="#contact" class="hero-cta-link">Request Agency Rate Card &rarr;</a>
+          <button type="button" class="hero-cta-link" data-open-brief>Request Agency Rate Card &rarr;</button>
         </div>
       </div>
     </section>
@@ -158,6 +158,38 @@
       </div>
     </section>
   </main>
+
+  <!-- Quick-Brief Dialog -->
+  <dialog id="briefModal" class="brief-modal" closedby="any" aria-labelledby="briefModalTitle">
+    <div class="modal-bar">
+      <h1 id="briefModalTitle">Agency Partner Brief</h1>
+      <form method="dialog">
+        <button type="submit" class="modal-close">Close</button>
+      </form>
+    </div>
+    <form id="quickBriefForm" class="brief-form">
+      <div class="brief-field">
+        <label for="qbAgency">Agency Name</label>
+        <input id="qbAgency" name="agency" type="text" required placeholder="e.g. Your Agency Name">
+      </div>
+      <div class="brief-field">
+        <label for="qbVertical">Production Vertical</label>
+        <select id="qbVertical" name="vertical" required>
+          <option value="">Select vertical...</option>
+          <option value="White-Label Agency Retainer">White-Label Agency Retainer</option>
+          <option value="Advertising & TVCs">Advertising &amp; TVCs</option>
+          <option value="Industrial & Corporate">Industrial &amp; Corporate</option>
+          <option value="Product & Studio Photography">Product &amp; Studio Photography</option>
+          <option value="Architecture & Aerial">Architecture &amp; Aerial</option>
+        </select>
+      </div>
+      <div class="brief-field">
+        <label for="qbScope">Client Brief / City &amp; Timeline</label>
+        <textarea id="qbScope" name="scope" required placeholder="Share shoot city, deliverables, or retainer volume..."></textarea>
+      </div>
+      <button type="submit" class="brief-submit">Send on WhatsApp &rarr;</button>
+    </form>
+  </dialog>
 
   <script type="module" src="js/app.js"></script>
 </body>

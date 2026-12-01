@@ -212,7 +212,7 @@
             <strong>We produce what agencies imagine.</strong>
             End-to-end technical production &amp; bulk execution for non-video agencies, brands, and enterprises.
           </p>
-          <a href="#contact" class="hero-cta-link">Start a Production &rarr;</a>
+          <button type="button" class="hero-cta-link" data-open-brief>Start a Production &rarr;</button>
         </div>
 
         <button
@@ -410,6 +410,38 @@
         title="Cinesquad.in Video Player"
       ></iframe>
     </div>
+  </dialog>
+
+  <!-- Quick-Brief Dialog -->
+  <dialog id="briefModal" class="brief-modal" closedby="any" aria-labelledby="briefModalTitle">
+    <div class="modal-bar">
+      <h1 id="briefModalTitle">Quick Production Brief</h1>
+      <form method="dialog">
+        <button type="submit" class="modal-close">Close</button>
+      </form>
+    </div>
+    <form id="quickBriefForm" class="brief-form">
+      <div class="brief-field">
+        <label for="qbAgency">Agency / Brand Name</label>
+        <input id="qbAgency" name="agency" type="text" required placeholder="e.g. Agency or Company Name">
+      </div>
+      <div class="brief-field">
+        <label for="qbVertical">Production Vertical</label>
+        <select id="qbVertical" name="vertical" required>
+          <option value="">Select vertical...</option>
+          <option value="Advertising & TVCs">Advertising &amp; TVCs</option>
+          <option value="Industrial & Corporate">Industrial &amp; Corporate</option>
+          <option value="Product & Studio Photography">Product &amp; Studio Photography</option>
+          <option value="Architecture & Aerial">Architecture &amp; Aerial</option>
+          <option value="White-Label Agency Retainer">White-Label Agency Retainer</option>
+        </select>
+      </div>
+      <div class="brief-field">
+        <label for="qbScope">City, Timeline &amp; Scope</label>
+        <textarea id="qbScope" name="scope" required placeholder="Shoot city, approximate dates, or SKU/deliverable count..."></textarea>
+      </div>
+      <button type="submit" class="brief-submit">Send on WhatsApp &rarr;</button>
+    </form>
   </dialog>
 
   <script type="module" src="js/app.js"></script>

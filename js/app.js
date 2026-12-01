@@ -129,6 +129,36 @@ function initDialogs() {
     menuBtn.addEventListener('click', () => drawer.showModal());
     drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => drawer.close()));
   }
+
+  const briefModal = document.getElementById('briefModal');
+  const briefForm = document.getElementById('quickBriefForm');
+  if (briefModal) {
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest?.('[data-open-brief]');
+      if (!btn) return;
+      e.preventDefault();
+      briefModal.showModal();
+    });
+  }
+
+  if (briefForm && briefModal) {
+    briefForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!briefForm.reportValidity()) return;
+      const fd = new FormData(briefForm);
+      const text = [
+        `*Cinesquad.in B2B Production Brief*`,
+        `Agency / Brand: ${fd.get('agency')}`,
+        `Vertical: ${fd.get('vertical')}`,
+        `City / Scope: ${fd.get('scope')}`
+      ].join('\n');
+      if (typeof window.clarity === 'function') window.clarity('event', 'brief_submit');
+      if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { page_path: location.pathname });
+      window.open(`https://wa.me/919429225222?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      briefModal.close();
+      briefForm.reset();
+    });
+  }
 }
 
 function initScrollFallbacks() {
@@ -214,13 +244,15 @@ async function initInertiaScroll() {
     // Pause inertia while native modal dialogs are open
     const modal = document.getElementById('cinemaModal');
     const drawer = document.getElementById('mobileDrawer');
+    const brief = document.getElementById('briefModal');
     const syncDialogScroll = () => {
-      if (modal?.open || drawer?.open) lenis.stop();
+      if (modal?.open || drawer?.open || brief?.open) lenis.stop();
       else lenis.start();
     };
     document.addEventListener('click', () => setTimeout(syncDialogScroll, 0));
     modal?.addEventListener('close', syncDialogScroll);
     drawer?.addEventListener('close', syncDialogScroll);
+    brief?.addEventListener('close', syncDialogScroll);
 
     // Smooth anchor jumps via Lenis
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
