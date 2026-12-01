@@ -901,21 +901,16 @@ dialog.cinema-modal::backdrop {
   }
 
   .filter-links {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    gap: 1.15rem;
-    padding-bottom: 0.35rem;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .filter-links::-webkit-scrollbar {
-    display: none;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 0.55rem 1.05rem;
+    padding-bottom: 0;
   }
 
   .filter-link {
     white-space: nowrap;
-    font-size: 0.74rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
   }
 
   .work-grid {
